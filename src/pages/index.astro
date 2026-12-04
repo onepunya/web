@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const letters = [...site.name];
+const tone = ['', 'c1', 'c2', 'c3'];
+---
+<Base title="OnePunya — Developer & Open Source" description="OnePunya: developer, pembuat web, API, bot, dan proyek open-source. Jelajahi source code di OnePunya Code Hub.">
+  <header class="hero">
+    <div class="wrap">
+      <div class="hud"><b>REC</b><span class="rec">SEKTOR-01</span><span>{new Date().getFullYear()}</span><span>ONEPUNYA HUB</span></div>
+      <h1 aria-label={site.name}>
+        {letters.map((ch, i) => <span class={`ch ${tone[i % 4]}`} aria-hidden="true">{ch}</span>)}
+      </h1>
+      <p class="typed">Aku bikin <em id="typed" data-words={JSON.stringify(site.typedWords)}>{site.typedWords[0]}</em></p>
+      <p class="hero-note" data-reveal>Developer independen yang suka membangun sesuatu dari ide, baris kode, dan rasa penasaran.</p>
+      <div class="cta">
+        <a class="btn main" href="https://code.onepunya.my.id">Jelajahi Code Hub <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="#kontak">Hubungi aku</a>
+      </div>
+      <div class="scroll">SCROLL</div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="marq-inner">
+    {[0, 1].map(() => <><span>BUILD</span><i>✦</i><span>CREATE</span><i>✦</i><span>OPEN SOURCE</span><i>✦</i><span>SHARE CODE</span><i>✦</i><span>ONEPUNYA</span><i>✦</i></>)}
+  </div></div>
+
+  <div class="stats">
+    <div><b data-count="5">0</b><span>Proyek dibangun</span></div>
+    <div><b data-count="4">0</b><span>Teknologi & eksplorasi</span></div>
+    <div><b data-count="1">0</b><span>Code Hub</span></div>
+    <div><b>∞</b><span>Ide berikutnya</span></div>
+  </div>
+
+  <main>
+    <section id="tentang" class="about-section">
+      <div class="wrap">
+        <div class="sec" data-reveal><h2 data-scramble>Di balik OnePunya</h2></div>
+        <p class="sub" data-reveal>Ruang kecil untuk bereksperimen, membangun produk digital, dan berbagi hal yang bisa dipakai bersama.</p>
+        <div class="info-grid">
+          <article class="info-card tilt" data-reveal><span class="info-icon">⌘</span><span class="tag">WHAT I DO</span><h3>Build things</h3><p>Mengembangkan website, API, bot, dan pengalaman digital dengan fokus pada fungsi, performa, serta tampilan.</p></article>
+          <article class="info-card tilt" data-reveal><span class="info-icon">⌁</span><span class="tag">MY APPROACH</span><h3>Learn by creating</h3><p>Belajar lewat eksperimen, mencoba teknologi baru, memperbaiki bug, dan terus menyempurnakan setiap proyek.</p></article>
+          <article class="info-card tilt" data-reveal><span class="info-icon">⌬</span><span class="tag">OPEN SOURCE</span><h3>Share the code</h3><p>Source code, dokumentasi, dan panduan proyek dikumpulkan di satu tempat agar mudah dijelajahi.</p><a class="text-link" href="https://code.onepunya.my.id">Buka OnePunya Code Hub ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="developer" class="developer-section">
+      <div class="wrap dev-panel" data-reveal>
+        <div class="dev-mark">OP<span>.</span></div>
+        <div class="dev-copy"><span class="tag">DEVELOPER INFO</span><h2>Hi, I'm OnePunya.</h2><p>Independent developer · Open-source enthusiast · Digital maker.</p><div class="dev-tags"><span>Web Development</span><span>JavaScript</span><span>API & Automation</span><span>Creative Coding</span></div></div>
+        <a class="btn main" href="https://github.com/onepunya" target="_blank" rel="noopener">GitHub Profile ↗</a>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="wrap">
+        <div class="sec" data-reveal><h2 data-scramble>Let’s connect</h2></div>
+        <p class="sub" data-reveal>Punya pertanyaan, ide, atau ingin berkolaborasi? Temukan aku lewat kanal berikut.</p>
+        <div class="grid">
+          {site.contacts.map((c) => (
+            <a class="card stretch tilt" data-reveal href={c.url} target="_blank" rel="noopener" style={`--a:${c.color}`}>
+              <div class="ico">{c.icon}</div><h3>{c.title}</h3><p>Terhubung melalui {c.title}.</p><div class="host">{c.host}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

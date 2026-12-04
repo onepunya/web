@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/code.css';
+import { site } from '../../data/site';
+import { getRepositories, formatDate } from '../../lib/github';
+const repos = await getRepositories(site.githubUser);
+const languages = [...new Set(repos.map((repo) => repo.language).filter(Boolean))] as string[];
+const totalStars = repos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
+const totalForks = repos.reduce((sum, repo) => sum + repo.forks_count, 0);
+const featured = repos.slice(0, 4);
+const langClass = (language: string | null) => (language ?? 'Other').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<Base codeHub title="OnePunya Code Hub — Build. Share. Grow." description="Jelajahi repository open-source OnePunya, baca dokumentasi README otomatis, lihat source code, dan download project.">
+  <main class="code-page hub-home">
+    <section class="hub-hero">
+      <div class="hub-hero-glow"></div><div class="hub-hero-grid"></div>
+      <div class="code-wrap hub-hero-inner">
+        <div class="hub-hero-copy">
+          <div class="hub-eyebrow"><i></i> OPEN SOURCE DEVELOPER PLATFORM</div>
+          <h1>OnePunya<br/><em>Code</em> Hub<span>.</span></h1>
+          <p>Berbagi source code, dokumentasi, dan inspirasi untuk developer di seluruh dunia.</p>
+          <div class="hub-hero-actions"><a class="hub-primary" href="#repositories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg> Explore Repositories <b>→</b></a><a class="hub-secondary" href="#documentation">▤ <span>View Documentation</span></a></div>
+          <div class="hub-stats"><div><strong>{repos.length}+</strong><span>Repositories</span></div><div><strong>{totalStars.toLocaleString('en-US')}+</strong><span>Stars</span></div><div><strong>{totalForks.toLocaleString('en-US')}+</strong><span>Forks</span></div></div>
+        </div>
+        <div class="hub-hero-art" aria-label="OnePunya code illustration">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-window"><div class="art-window-top"><i></i><i></i><i></i><span>onepunya / code</span></div><div class="art-code"><b>01</b><span class="syntax-purple">const</span> <span class="syntax-green">onepunya</span> = {`{`}<br/><b>02</b>&nbsp; <span class="syntax-blue">build</span>: <span class="syntax-yellow">"share"</span>,<br/><b>03</b>&nbsp; <span class="syntax-blue">grow</span>: <span class="syntax-yellow">true</span>,<br/><b>04</b>&nbsp; <span class="syntax-blue">community</span>: <span class="syntax-yellow">"open"</span><br/><b>05</b>{`}`};<br/><b>06</b> <span class="syntax-purple">return</span> <span class="syntax-green">success</span>;</div><div class="art-window-bottom"><span><i></i> main</span><span>UTF-8</span><span>JavaScript</span></div></div>
+          <div class="art-floating-tag"><span>⌘</span><div><b>Build. Share. Grow.</b><small>with OnePunya</small></div></div><div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✦</div>
+        </div>
+      </div>
+    </section>
+    <section class="hub-section" id="repositories">
+      <div class="code-wrap">
+        <div class="hub-section-heading"><div><span class="hub-overline">DISCOVER THE WORK</span><h2>Popular <em>Repositories</em></h2><p>Temukan project open-source dan pelajari cara kerjanya.</p></div><a class="hub-view-all" href={`https://github.com/${site.githubUser}?tab=repositories`} target="_blank" rel="noopener">View GitHub <b>↗</b></a></div>
+        <div class="hub-toolbar"><label class="hub-search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="repo-search" type="search" placeholder="Search repositories..." aria-label="Cari repository"/><kbd>CTRL K</kbd></label><div class="hub-filters" id="language-filters"><button class="filter active" data-language="all">All languages</button>{languages.map((language) => <button class="filter" data-language={language}>{language}</button>)}</div></div>
+        {repos.length ? <div class="hub-repo-grid" id="repo-grid">
+          {repos.map((repo, index) => <article class="hub-repo-card" data-repo={`${repo.name} ${repo.description ?? ''}`.toLowerCase()} data-language={(repo.language ?? 'other').toLowerCase()}>
+            <div class="hub-repo-top"><span class="hub-repo-icon">{index === 0 ? '◈' : index === 1 ? '⌘' : index === 2 ? '▧' : '⌁'}</span><span class="hub-public"><i></i> PUBLIC</span></div>
+            <a class="hub-repo-name" href={`/${encodeURIComponent(repo.name)}`}>{repo.name}<span>↗</span></a><p>{repo.description || 'Open-source project by OnePunya.'}</p>
+            <div class="hub-repo-meta">{repo.language && <span><i class={`lang-dot ${langClass(repo.language)}`}></i>{repo.language}</span>}<span>★ {repo.stargazers_count}</span><span>⑂ {repo.forks_count}</span></div>
+            <div class="hub-repo-bottom"><span>Updated {formatDate(repo.updated_at)}</span><a href={`/${encodeURIComponent(repo.name)}`}>Explore project →</a></div>
+          </article>)}
+        </div><p class="empty-state" id="empty-state" hidden>Repository tidak ditemukan. Coba kata kunci lain.</p> : <div class="hub-no-repos"><span>GITHUB / REPOSITORIES</span><h3>Repository belum bisa dimuat.</h3><p>Periksa koneksi GitHub API atau konfigurasi username GitHub.</p><a href={`https://github.com/${site.githubUser}`} target="_blank" rel="noopener">Buka GitHub ↗</a></div>}
+      </div>
+    </section>
+    <section class="hub-doc-section" id="documentation"><div class="code-wrap hub-doc-inner"><div><span class="hub-overline">DOCUMENTATION, WITHOUT THE EXTRA WORK</span><h2>Read the docs.<br/><em>Understand the code.</em></h2><p>Dokumentasi setiap repository diambil otomatis dari README.md GitHub. Jelajahi struktur file, lihat source code, lalu download project dalam format ZIP.</p><a class="hub-primary" href={featured[0] ? `/${encodeURIComponent(featured[0].name)}` : `https://github.com/${site.githubUser}`}>Explore Documentation <b>→</b></a></div><div class="hub-doc-preview"><div class="preview-top"><span><i></i><i></i><i></i></span><b>README.md</b><small>MARKDOWN</small></div><div class="preview-body"><span class="preview-hash">#</span><strong> Project documentation</strong><div class="preview-line long"></div><div class="preview-line medium"></div><div class="preview-gap"></div><span class="preview-hash">##</span><strong> Getting started</strong><div class="preview-code"><span>npm</span> install<br/><span>npm</span> run dev</div><div class="preview-line medium"></div><div class="preview-line short"></div></div></div></div></section>
+    <div class="code-wrap"><div class="code-footnote">DATA SOURCE: GITHUB API <span>•</span> README AUTO-DOCUMENTATION <span>•</span> SOURCE CODE DOWNLOAD</div></div>
+  </main>
+  <script>
+    const search = document.querySelector<HTMLInputElement>('#repo-search');
+    const cards = [...document.querySelectorAll<HTMLElement>('.hub-repo-card')];
+    const filters = [...document.querySelectorAll<HTMLButtonElement>('.filter')];
+    const empty = document.querySelector<HTMLElement>('#empty-state');
+    let selected = 'all';
+    function update() {
+      const query = (search?.value ?? '').trim().toLowerCase(); let visible = 0;
+      cards.forEach((card) => { const match = (card.dataset.repo ?? '').includes(query) && (selected === 'all' || (card.dataset.language ?? '') === selected.toLowerCase()); card.hidden = !match; if (match) visible++; });
+      if (empty) empty.hidden = visible !== 0;
+    }
+    search?.addEventListener('input', update);
+    filters.forEach((button) => button.addEventListener('click', () => { selected = button.dataset.language ?? 'all'; filters.forEach((item) => item.classList.toggle('active', item === button)); update(); }));
+    document.addEventListener('keydown', (event) => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); search?.focus(); } });
+  </script>
+</Base>

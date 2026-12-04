@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "code.onepunya.my.id"
+        }
+      ],
+      "destination": "/code"
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "code.onepunya.my.id"
+        }
+      ],
+      "destination": "/code/:path*"
+    }
+  ]
+}
