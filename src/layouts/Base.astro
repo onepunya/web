@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
+import Guide from '../components/Guide.astro';
 interface Props { title?: string; description?: string; codeHub?: boolean }
 const { title = `${site.name} — semua proyek di satu tempat`, description = 'Hub proyek OnePunya: repository open-source, dokumentasi, dan source code.', codeHub = false } = Astro.props;
 ---
@@ -42,6 +43,7 @@ const { title = `${site.name} — semua proyek di satu tempat`, description = 'H
     )}
     <slot />
     {codeHub ? <footer class="hub-footer"><span>© {new Date().getFullYear()} OnePunya</span><span>Build. Share. Grow. <b>with OnePunya.</b></span><a href="https://github.com/onepunya" target="_blank" rel="noopener">GitHub ↗</a></footer> : <footer><div class="wrap">© {new Date().getFullYear()} {site.name}. Dibuat dengan semangat dan banyak kopi.</div></footer>}
+    {!codeHub && <Guide />}
     {!codeHub && <script>import '../scripts/motion';</script>}
   </body>
 </html>
