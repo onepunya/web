@@ -5,24 +5,28 @@ const letters = [...site.name];
 const tone = ['', 'c1', 'c2', 'c3'];
 ---
 <Base title="OnePunya — Developer & Open Source" description="OnePunya: developer, pembuat web, API, bot, dan proyek open-source. Jelajahi source code di OnePunya Code Hub.">
-  <header class="hero">
+  <header class="hero" id="beranda">
+    <canvas id="sky" class="world" aria-hidden="true"></canvas>
+    <canvas id="run" class="world" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hud"><b>REC</b><span class="rec">SEKTOR-01</span><span>{new Date().getFullYear()}</span><span>ONEPUNYA HUB</span></div>
       <h1 aria-label={site.name}>
-        {letters.map((ch, i) => <span class={`ch ${tone[i % 4]}`} aria-hidden="true">{ch}</span>)}
+        {letters.map((ch, i) => <span class={`ch ${tone[i % 4]}`} style={`--i:${i}`} aria-hidden="true">{ch}</span>)}
       </h1>
       <p class="typed">Aku bikin <em id="typed" data-words={JSON.stringify(site.typedWords)}>{site.typedWords[0]}</em></p>
       <p class="hero-note" data-reveal>Developer independen yang suka membangun sesuatu dari ide, baris kode, dan rasa penasaran.</p>
       <div class="cta">
         <a class="btn main" href="https://code.onepunya.my.id">Jelajahi Code Hub <span aria-hidden="true">↗</span></a>
+        <button id="jump" class="btn ghost" type="button">Main</button>
         <a class="btn ghost" href="#kontak">Hubungi aku</a>
       </div>
       <div class="scroll">SCROLL</div>
     </div>
+    <div id="gmsg" class="gmsg" role="status">Tap layar untuk lompat</div>
   </header>
 
   <div class="marquee" aria-hidden="true"><div class="marq-inner">
-    {[0, 1].map(() => <><span>BUILD</span><i>✦</i><span>CREATE</span><i>✦</i><span>OPEN SOURCE</span><i>✦</i><span>SHARE CODE</span><i>✦</i><span>ONEPUNYA</span><i>✦</i></>)}
+    {[0, 1].map(() => <><span>BUILD</span><i>✦</i><span>CREATE</span><i>✦</i><span>OPEN SOURCE</span><i>✦</i><span>SHARE CODE</span><i>✦</i><span>ONEPUNYA</span><i>✦</i></>) }
   </div></div>
 
   <div class="stats">
@@ -36,7 +40,7 @@ const tone = ['', 'c1', 'c2', 'c3'];
     <section id="tentang" class="about-section">
       <div class="wrap">
         <div class="sec" data-reveal><h2 data-scramble>Di balik OnePunya</h2></div>
-        <p class="sub" data-reveal>Ruang kecil untuk bereksperimen, membangun produk digital, dan berbagi hal yang bisa dipakai bersama.</p>
+        <p class="sub" data-reveal data-words>Ruang kecil untuk bereksperimen, membangun produk digital, dan berbagi hal yang bisa dipakai bersama.</p>
         <div class="info-grid">
           <article class="info-card tilt" data-reveal><span class="info-icon">⌘</span><span class="tag">WHAT I DO</span><h3>Build things</h3><p>Mengembangkan website, API, bot, dan pengalaman digital dengan fokus pada fungsi, performa, serta tampilan.</p></article>
           <article class="info-card tilt" data-reveal><span class="info-icon">⌁</span><span class="tag">MY APPROACH</span><h3>Learn by creating</h3><p>Belajar lewat eksperimen, mencoba teknologi baru, memperbaiki bug, dan terus menyempurnakan setiap proyek.</p></article>
@@ -56,7 +60,7 @@ const tone = ['', 'c1', 'c2', 'c3'];
     <section id="kontak">
       <div class="wrap">
         <div class="sec" data-reveal><h2 data-scramble>Let’s connect</h2></div>
-        <p class="sub" data-reveal>Punya pertanyaan, ide, atau ingin berkolaborasi? Temukan aku lewat kanal berikut.</p>
+        <p class="sub" data-reveal data-words>Punya pertanyaan, ide, atau ingin berkolaborasi? Temukan aku lewat kanal berikut.</p>
         <div class="grid">
           {site.contacts.map((c) => (
             <a class="card stretch tilt" data-reveal href={c.url} target="_blank" rel="noopener" style={`--a:${c.color}`}>

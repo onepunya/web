@@ -4,6 +4,7 @@ import { site } from '../data/site';
 import Guide from '../components/Guide.astro';
 interface Props { title?: string; description?: string; codeHub?: boolean }
 const { title = `${site.name} — semua proyek di satu tempat`, description = 'Hub proyek OnePunya: repository open-source, dokumentasi, dan source code.', codeHub = false } = Astro.props;
+const blocks = Array.from({ length: 112 }, () => Math.random().toFixed(2));
 ---
 <!doctype html>
 <html lang="id">
@@ -25,6 +26,7 @@ const { title = `${site.name} — semua proyek di satu tempat`, description = 'H
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    {!codeHub && <script is:inline>document.documentElement.classList.add('intro')</script>}
   </head>
   <body class={codeHub ? 'hub-body' : ''}>
     {codeHub ? (
@@ -35,9 +37,13 @@ const { title = `${site.name} — semua proyek di satu tempat`, description = 'H
       </header>
     ) : (
       <>
-        <noscript><style>#loader{display:none}</style></noscript>
-        <div id="loader" aria-hidden="true"><div class="num"><span id="lnum">0</span>%</div><div class="bar"><i id="lfill"></i></div><small>MEMUAT / ONEPUNYA</small></div>
-        <div id="prog"></div><div id="cur"></div><canvas id="bg" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+        <noscript><style>#intro,#wipe{display:none}</style></noscript>
+        <div id="intro" aria-hidden="true">
+          <div id="blk">{blocks.map((n) => <i style={`--n:${n}`}></i>)}</div>
+          <p><span id="lnum">0</span><u></u></p>
+        </div>
+        <div id="wipe" aria-hidden="true">{blocks.map((n) => <i style={`--n:${n}`}></i>)}</div>
+        <div id="prog"></div>
         <nav><div class="wrap"><a class="logo" href="/"><img src="/logo.png" alt="" width="30" height="30"/><span>ONE<b>PUNYA</b></span></a><ul><li><a href="/#tentang">Tentang</a></li><li><a href="/#developer">Developer</a></li><li><a href="https://code.onepunya.my.id">Code Hub ↗</a></li><li><a href="/#kontak">Kontak</a></li></ul></div></nav>
       </>
     )}

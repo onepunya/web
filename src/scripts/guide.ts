@@ -164,6 +164,6 @@ if (dataEl && root && box && textEl && choicesEl && btn) {
     watchSections(); scheduleIdle();
   }
   const wait = window.setInterval(() => {
-    if (!document.getElementById('loader')) { clearInterval(wait); window.setTimeout(start, 600); }
+    if (!document.getElementById('intro')) { clearInterval(wait); window.setTimeout(start, 600); }
   }, 250);
 }
