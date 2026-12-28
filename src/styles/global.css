@@ -9,7 +9,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden}
+html{overflow-x:hidden;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;overflow-x:hidden;overflow-x:clip}
 a{color:inherit}
 ::selection{background:var(--acc)}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
